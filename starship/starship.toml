@@ -1,0 +1,63 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 1000
+
+format = """
+[╭─](bold cyan)$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$cmd_duration
+[╰─](bold cyan)$character"""
+
+# Directory
+[directory]
+format = '[ $path]($style)[$read_only]($read_only_style) '
+style = 'bold cyan'
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = '…/'
+
+# Git Branch
+[git_branch]
+symbol = ' '
+format = '[$symbol$branch]($style) '
+style = 'bold purple'
+truncation_length = 24
+
+# Git Status
+[git_status]
+style = 'bold red'
+format = '([\[$all_status$ahead_behind\]]($style) )'
+conflicted = '='
+ahead = '⇡'
+behind = '⇣'
+diverged = '⇕'
+untracked = '?'
+stashed = '$'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+
+# Command Duration
+[cmd_duration]
+min_time = 1000
+format = '[took $duration]($style) '
+style = 'bold yellow'
+
+# Prompt Character
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[✗](bold red)'
+
+# Username
+[username]
+show_always = true
+format = '[$user]($style)'
+style_user = 'bold green'
+style_root = 'bold red'
+
+# Hostname
+[hostname]
+ssh_only = false
+trim_at = ''
+format = '[@$hostname]($style) '
+style = 'bold purple'

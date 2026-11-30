@@ -1,0 +1,30 @@
+Talk is cheap. Show me the code
+There are only two hard things in Computer Science: cache invalidation and naming things
+It works on my machine
+rm -rf /
+In theory, theory and practice are the same. In practice, they are not
+Hack the planet!
+RTFM
+There is no cloud, just someone else's computer
+Unix is user-friendly. It's just picky about its friends
+In code we trust
+sudo make me a sandwich
+Segmentation fault (core dumped)
+Kept you waiting, huh?
+Works as intended
+Access denied
+Permission is not ownership
+sudo rm -rf expectations
+42 is the answer
+In case of fire: git commit, git push, exit.
+Hello there!
+It's not a bug, it's a feature
+Have you tried turning it off and on again?
+There are 10 types of people
+In Tux we trust
+There is no place like /home
+Have you read the man page?
+One does not simply exit Vim
+I know kung fu
+In case of doubt, use grep	
+I don't use Arch, btw
