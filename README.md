@@ -1,22 +1,20 @@
-# 🐧 Kruxe Dotfiles
+# Kruxe Dotfiles
 
-Personal Linux terminal configuration focused on productivity, simplicity, and a clean developer experience.
+Personal Linux configuration files focused on a clean, practical, and consistent terminal environment.
 
-![Platform](https://img.shields.io/badge/Platform-Linux%20Mint-green)
-![Shell](https://img.shields.io/badge/Shell-Bash-blue)
-![Prompt](https://img.shields.io/badge/Prompt-Starship-purple)
-![Editor](https://img.shields.io/badge/Line%20Editor-ble.sh-cyan)
+This repository contains my Bash, Starship, and terminal configurations, along with an installation script to set up the environment on a new Linux system.
 
-## ✨ Features
+## Features
 
-- **Starship:** A minimal and customizable shell prompt.
-- **ble.sh:** Bash syntax highlighting, autosuggestions, and smart completion.
-- **Cowsay:** Random programming quotes every time a terminal session starts.
-- **JetBrainsMono Nerd Font:** Icons and improved terminal typography.
-- **Neon Theme:** Cyan, purple, and green color palette.
-- **Portable configuration:** Reusable configuration files with an automated installer.
+- **Bash:** Customized shell environment with a clean and practical configuration.
+- **Starship:** Minimal, informative, and customizable shell prompt.
+- **ble.sh:** Interactive Bash enhancements, including syntax highlighting, autosuggestions, and completion.
+- **Cowsay:** Random programming, philosophical, and humorous quotes displayed when opening a terminal session.
+- **JetBrainsMono Nerd Font:** Improved readability and terminal icon support.
+- **Custom Theme:** Dark terminal appearance with cyan, purple, and green accents.
+- **Automated Installation:** Installation script with automatic backup of existing configuration files.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 dotfiles/
@@ -33,7 +31,7 @@ dotfiles/
 └── README.md
 ```
 
-## 🚀 Installation
+## Installation
 
 Clone the repository:
 
@@ -42,67 +40,74 @@ git clone https://github.com/kruxe-Sx0d/dotfiles.git
 cd dotfiles
 ```
 
-Run the installer:
+Run the installation script:
 
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
 
-Restart your terminal after installation.
+Restart your terminal to apply the changes.
 
-Select **JetBrainsMono Nerd Font Mono** in your terminal preferences.
+**Font configuration:** Select `JetBrainsMono Nerd Font Mono` in your terminal emulator's font preferences.
 
-## 🛠 Components
+## Components
 
-| Component | Purpose |
-|---|---|
-| Bash | Shell environment |
-| Starship | Prompt customization |
+| Component | Description |
+|:--|:--|
+| Bash | Shell environment and configuration |
+| Starship | Shell prompt customization |
 | ble.sh | Syntax highlighting and autosuggestions |
-| Cowsay | Random terminal greetings |
-| Nerd Fonts | Terminal icons |
+| Cowsay | Random terminal quotes |
+| Nerd Fonts | Icons and terminal typography |
 
-## 🎨 Theme
+## Configuration
 
-The terminal uses a Neon-inspired palette:
+The installer deploys configuration files to their respective locations:
 
-- Cyan
-- Purple
-- Green
-- Dark background
+| Configuration | Location |
+|:--|:--|
+| Bash | `~/.bashrc` |
+| ble.sh | `~/.blerc` |
+| Starship | `~/.config/starship.toml` |
+| Cowsay phrases | `~/.config/cowsay-phrases.txt` |
 
-## 📝 Customization
+### Customizing Quotes
 
-Random Cowsay phrases are stored in:
+Cowsay phrases are stored in:
 
 ```text
 ~/.config/cowsay-phrases.txt
 ```
 
-Add or remove phrases to customize terminal greetings.
+Add, remove, or edit entries to customize the messages displayed in your terminal.
 
-Starship configuration:
+### Customizing Starship
 
-```text
-~/.config/starship.toml
+Edit the Starship configuration:
+
+```bash
+nano ~/.config/starship.toml
 ```
 
-ble.sh configuration:
+### Customizing ble.sh
 
-```text
-~/.blerc
+Edit the ble.sh configuration:
+
+```bash
+nano ~/.blerc
 ```
 
-## 📌 Notes
+## Notes
 
-- Designed primarily for Linux Mint Cinnamon.
-- Uses standard Bash commands without custom command aliases.
-- Existing configuration files are backed up before replacement.
-- Nerd Font selection in the graphical terminal preferences is a manual step.
+- Primarily developed and tested on Linux Mint Cinnamon.
+- Uses Bash without introducing unnecessary custom command aliases.
+- Existing configuration files are backed up before replacement by the installer.
+- Nerd Font selection must be configured manually in the terminal emulator.
+- External dependencies must be installed separately if they are not already available.
 
-## 👨‍💻 Author
+## Author
 
 **Kruxe**
 
-GitHub: https://github.com/kruxe-Sx0d
+GitHub: [@kruxe-Sx0d](https://github.com/kruxe-Sx0d)
