@@ -1,18 +1,20 @@
 # Kruxe Dotfiles
 
-Personal Linux configuration files focused on a clean, practical, and consistent terminal environment.
+Personal Linux configuration focused on productivity, simplicity, and a consistent terminal experience.
 
-This repository contains my Bash, Starship, and terminal configurations, along with an installation script to set up the environment on a new Linux system.
+This repository contains my shell configurations, terminal customizations, and installation utilities. It provides an automated setup process with configuration backups and a diagnostic tool for validating the installation.
 
 ## Features
 
-- **Bash:** Customized shell environment with a clean and practical configuration.
-- **Starship:** Minimal, informative, and customizable shell prompt.
-- **ble.sh:** Interactive Bash enhancements, including syntax highlighting, autosuggestions, and completion.
-- **Cowsay:** Random programming, philosophical, and humorous quotes displayed when opening a terminal session.
-- **JetBrainsMono Nerd Font:** Improved readability and terminal icon support.
+- **Bash:** Customized shell environment.
+- **Starship:** Minimal and informative shell prompt.
+- **ble.sh:** Bash syntax highlighting, autosuggestions, and smart completion.
+- **Cowsay:** Random programming, philosophical, and humorous quotes on terminal startup.
+- **JetBrainsMono Nerd Font:** Improved terminal typography and icon support.
 - **Custom Theme:** Dark terminal appearance with cyan, purple, and green accents.
-- **Automated Installation:** Installation script with automatic backup of existing configuration files.
+- **Automated Installer:** Installs dependencies and deploys configurations using symbolic links.
+- **Backup System:** Automatically backs up existing configuration files before replacement.
+- **Dotfiles Doctor:** Diagnostic utility for checking installation integrity and configuration issues.
 
 ## Repository Structure
 
@@ -25,11 +27,23 @@ dotfiles/
 │   └── starship.toml
 ├── cowsay/
 │   └── phrases.txt
+├── scripts/
+│   └── doctor.sh
 ├── terminal/
 ├── install.sh
 ├── .gitignore
 └── README.md
 ```
+
+## Requirements
+
+- Debian-based Linux distribution.
+- Bash.
+- `apt-get` package manager.
+- `sudo` privileges.
+- Internet connection.
+
+The installer automatically handles the required system dependencies and additional components.
 
 ## Installation
 
@@ -40,51 +54,61 @@ git clone https://github.com/kruxe-Sx0d/dotfiles.git
 cd dotfiles
 ```
 
-Run the installation script:
+Run the installer:
 
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
 
-Restart your terminal to apply the changes.
+The installer performs the following operations:
 
-**Font configuration:** Select `JetBrainsMono Nerd Font Mono` in your terminal emulator's font preferences.
+1. Installs required system dependencies.
+2. Installs Starship if it is not already available.
+3. Installs ble.sh if it is missing.
+4. Installs JetBrainsMono Nerd Font if it is not detected.
+5. Creates the required configuration directories.
+6. Backs up existing configuration files.
+7. Creates symbolic links to the repository configurations.
+
+Restart your terminal after installation.
+
+**Font configuration:** Select `JetBrainsMono Nerd Font Mono` in your terminal emulator preferences.
 
 ## Components
 
-| Component | Description |
+| Component | Purpose |
 |:--|:--|
-| Bash | Shell environment and configuration |
+| Bash | Shell environment |
 | Starship | Shell prompt customization |
 | ble.sh | Syntax highlighting and autosuggestions |
 | Cowsay | Random terminal quotes |
-| Nerd Fonts | Icons and terminal typography |
+| Nerd Fonts | Terminal icons and typography |
 
 ## Configuration
 
-The installer deploys configuration files to their respective locations:
+The installer deploys configuration files using symbolic links instead of copying them.
 
-| Configuration | Location |
+| Configuration | Installed Location |
 |:--|:--|
 | Bash | `~/.bashrc` |
 | ble.sh | `~/.blerc` |
 | Starship | `~/.config/starship.toml` |
 | Cowsay phrases | `~/.config/cowsay-phrases.txt` |
 
-### Customizing Quotes
+Since the files are symlinked, changes made to the installed configurations are reflected directly in the repository.
 
-Cowsay phrases are stored in:
+### Customizing Cowsay
+
+Random quotes are stored in:
 
 ```text
 ~/.config/cowsay-phrases.txt
 ```
 
-Add, remove, or edit entries to customize the messages displayed in your terminal.
+Add, remove, or edit entries to customize terminal messages.
 
 ### Customizing Starship
-
-Edit the Starship configuration:
 
 ```bash
 nano ~/.config/starship.toml
@@ -92,22 +116,75 @@ nano ~/.config/starship.toml
 
 ### Customizing ble.sh
 
-Edit the ble.sh configuration:
-
 ```bash
 nano ~/.blerc
 ```
 
+## Backup Mechanism
+
+Before replacing an existing configuration, the installer creates a timestamped backup.
+
+For example:
+
+```text
+~/.bashrc.backup.20261130-210000
+~/.blerc.backup.20261130-210000
+```
+
+This allows previous configurations to be restored manually if needed.
+
+## Installation Validation
+
+Kruxe Dotfiles includes a diagnostic utility to verify the installation and detect potential configuration issues.
+
+Run the diagnostic script:
+
+```bash
+./scripts/doctor.sh
+```
+
+### Diagnostic Checks
+
+The script checks:
+
+- **Operating System:** Identifies the Linux distribution.
+- **Package Manager:** Checks for `apt-get`.
+- **Dependencies:** Verifies required commands and utilities.
+- **ble.sh:** Checks installation and shell syntax.
+- **Repository Files:** Validates required configuration files.
+- **Symbolic Links:** Checks whether installed configurations point to the correct repository files.
+- **Font Detection:** Checks JetBrainsMono Nerd Font availability.
+- **Shell Initialization:** Checks Starship and ble.sh references in `.bashrc`.
+
+### Diagnostic Results
+
+| Status | Description |
+|:--|:--|
+| `PASS` | Check completed successfully |
+| `WARN` | Potential issue detected |
+| `FAIL` | Required component missing or invalid |
+
+### Exit Codes
+
+| Code | Description |
+|:--|:--|
+| `0` | No failed checks; warnings may be present |
+| `1` | One or more checks failed |
+
+The diagnostic script is read-only. It does not install packages or modify configuration files.
+
 ## Notes
 
 - Primarily developed and tested on Linux Mint Cinnamon.
+- Intended for Debian-based distributions.
 - Uses Bash without introducing unnecessary custom command aliases.
-- Existing configuration files are backed up before replacement by the installer.
+- Existing configurations are backed up before replacement.
+- Configuration files are managed through symbolic links.
 - Nerd Font selection must be configured manually in the terminal emulator.
-- External dependencies must be installed separately if they are not already available.
+- Moving the repository after installation will break its symbolic links.
 
 ## Author
 
 **Kruxe**
 
-GitHub: [@kruxe-Sx0d](https://github.com/kruxe-Sx0d)
+[GitHub Profile](https://github.com/kruxe-Sx0d)
